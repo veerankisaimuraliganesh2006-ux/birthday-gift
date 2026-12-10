@@ -1,0 +1,191 @@
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#080b18" />
+  <title>BIRTHDAY GIFT </title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 18% 20%, rgba(97, 67, 255, .24), transparent 32%),
+        radial-gradient(circle at 82% 78%, rgba(0, 220, 200, .16), transparent 30%),
+        linear-gradient(135deg, #080b18, #10152b 55%, #080b18);
+    }
+    .glow {
+      position: fixed;
+      width: 340px; height: 340px;
+      border-radius: 50%;
+      filter: blur(90px);
+      opacity: .24;
+      pointer-events: none;
+      animation: drift 10s ease-in-out infinite alternate;
+    }
+    .glow.one { background: #7957ff; top: -130px; left: -100px; }
+    .glow.two { background: #00d9c5; bottom: -150px; right: -100px; animation-delay: -4s; }
+    @keyframes drift { to { transform: translate(70px, 55px) scale(1.18); } }
+
+    .content {
+      width: min(900px, 90vw);
+      text-align: center;
+      position: relative;
+      z-index: 1;
+      padding: 30px 12px;
+    }
+    .eyebrow {
+      color: #aab5d5;
+      text-transform: uppercase;
+      letter-spacing: .28em;
+      font-size: .72rem;
+      font-weight: 700;
+      margin-bottom: 22px;
+    }
+    h1 {
+      margin: 0 0 18px;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      letter-spacing: -.04em;
+      font-weight: 800;
+    }
+    .subtitle { color: #aab5d5; margin: 0 0 48px; font-size: 1rem; }
+    .stage {
+      min-height: 190px;
+      display: grid;
+      place-items: center;
+      perspective: 900px;
+    }
+    #message {
+      display: inline-block;
+      max-width: 100%;
+      padding: 22px 34px;
+      font-size: clamp(2rem, 7vw, 5rem);
+      line-height: 1.12;
+      font-weight: 900;
+      letter-spacing: -.045em;
+      color: #fff;
+      text-wrap: balance;
+      text-shadow: 0 0 28px rgba(137, 122, 255, .45);
+      opacity: 0;
+      transform: translateY(24px) scale(.72) rotateX(-18deg);
+    }
+    #message.show { animation: popIn .75s cubic-bezier(.18,.89,.32,1.28) forwards; }
+    #message.hide { animation: popOut .35s ease-in forwards; }
+    @keyframes popIn {
+      0% { opacity: 0; transform: translateY(24px) scale(.72) rotateX(-18deg); filter: blur(8px); }
+      65% { opacity: 1; transform: translateY(-7px) scale(1.06) rotateX(3deg); filter: blur(0); }
+      100% { opacity: 1; transform: translateY(0) scale(1) rotateX(0); filter: blur(0); }
+    }
+    @keyframes popOut {
+      to { opacity: 0; transform: translateY(-18px) scale(.88); filter: blur(5px); }
+    }
+    .progress {
+      width: min(260px, 65vw);
+      height: 3px;
+      margin: 22px auto 0;
+      overflow: hidden;
+      border-radius: 9px;
+      background: rgba(255,255,255,.13);
+    }
+    .progress span {
+      display: block; height: 100%; width: 0;
+      background: linear-gradient(90deg, #8d72ff, #42e6d2);
+      box-shadow: 0 0 14px #7b74ff;
+    }
+    .progress span.run { animation: load 3s linear forwards; }
+    @keyframes load { to { width: 100%; } }
+    .hint { margin-top: 34px; color: #74809f; font-size: .82rem; }
+    .dots { display: flex; justify-content: center; gap: 7px; margin-top: 18px; }
+    .dots i { width: 6px; height: 6px; border-radius: 50%; background: #65708e; opacity: .45; }
+    .dots i.active { opacity: 1; background: #8f80ff; box-shadow: 0 0 10px #8f80ff; }
+    @media (max-width: 520px) {
+      .subtitle { margin-bottom: 30px; }
+      .stage { min-height: 170px; }
+      #message { padding: 18px 8px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="glow one"></div>
+  <div class="glow two"></div>
+
+  <main class="content">
+    <div class="eyebrow">A little reminder for you SRIMATHI GARU ❤️ </div>
+    <h1>TO MY WORLD(feature-wife💑)</h1>
+    <h2>  It's My Mini BIRTHDAY GIFT ❤️</h2>
+    <p class="subtitle">Pause for a moment. Read it. Believe it.</p>
+
+    <section class="stage" aria-live="polite" aria-atomic="true">
+      <div>
+        <div id="message" class="show">Believe in Yourself ✨</div>
+        <div class="progress"><span id="bar" class="run"></span></div>
+      </div>
+    </section>
+    <div class="dots" id="dots" aria-hidden="true"></div>
+    <p1 class="hint">Ammi nuvu naku challa ante challa important ammi ❤️ Nuvu kopadina 🥲 Nuvu esukuna 🥲 Nenu apdu feel kanu 🥲 O ka vella feel i na kani 🫢 Niku chupinchukolenu ammi. Endhuku ante..?? chepalenu ammi 😔 Chepi ninu ebandhi pettalenu ..🫢 Ante malli nuvu alla cheyakunda vuntavu chepithe ani kadhu 🥲🫢 Niku natho alla vundatam bagundhi 😀
+
+Nuvu natho share chesukuntaunavu challu naku 💋 Dhiniki nenu yala react avuthunano teliyadhu ammi sorry 😔 A dho em i na kani 🧨 na Anukunta moment motham lo nuvu vunadali 🫀 Nuvu Happy ga vunte challu ammi 💗 Dhanilone nenu happy ga vuntanu ammi ❤️ Ninu ardham chesukuntunano ledho teliyadhu ammi naku mari 🥲😔
+
+O kati matladukundham ammi. Nuve allo chinchu ammi. Nuvu em chesina em ana Yala vuna Nenu em i na antunana ammi chepu. So please 🥺 Apduu vadhileyaku ammi. Love you so much ammi Ani epudu antanu... Dhani mean ento telusu kadha. Nakana nuvu ante ne akuva ani Andhuke Nuvu Happy ga vunte challu ammi ❤️</p1>
+
+<p2 class="hint">Finally... Nuvu Happy ga vundi ...💗 Nanu happy ga chusuko. 💋💋💋 Nuvu roju padukune mundhu E link anedhi open CHESI padukuntavu anu korukuntunanu ..🫣 Endhuku ante Dhinili vuna matter change avuthu vuntundhi kabati...😁 Nenu change chesanu ani chepanu You have to check it 😁😁 I Love you my dear srimathi 💋❤️</p2>
+>
+  </main>
+
+  <script>
+    // EDIT THESE WORDS: add, remove, or replace any message in this list.
+    const messages = [
+      "Believe in Yourself ✨",
+      "LOVE YOU SO MUCH AMMI ❤️",
+      "Keep Smiling 😊",
+      "I Will Never Leave You ammi 💖",
+      "NUV Strong ga vunte nenu strong ga vunta ammi 💪",
+      "EM Kadhu  ",
+      "Stay Positive 🌈",
+      "EM Allo Chinchaku  ",
+      "You are my world 🌍",
+    ];
+
+    const interval = 3000; // 3000 milliseconds = 3 seconds
+    const messageEl = document.getElementById("message");
+    const bar = document.getElementById("bar");
+    const dotsEl = document.getElementById("dots");
+    let current = 0;
+
+    messages.forEach((_, index) => {
+      const dot = document.createElement("i");
+      if (index === 0) dot.classList.add("active");
+      dotsEl.appendChild(dot);
+    });
+
+    function showNext() {
+      messageEl.className = "hide";
+
+      setTimeout(() => {
+        current = (current + 1) % messages.length;
+        messageEl.textContent = messages[current];
+        messageEl.className = "show";
+
+        [...dotsEl.children].forEach((dot, index) => {
+          dot.classList.toggle("active", index === current);
+        });
+
+        bar.classList.remove("run");
+        void bar.offsetWidth; // restart the progress animation
+        bar.classList.add("run");
+      }, 350);
+    }
+
+    setInterval(showNext, interval);
+  </script>
+</body>
+</html>
