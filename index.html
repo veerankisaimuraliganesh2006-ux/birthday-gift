@@ -122,6 +122,35 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
     }
+    /* Mobile scrolling fix */
+@media screen and (max-width: 768px) {
+
+    html, body {
+        width: 100%;
+        min-height: 100%;
+        height: auto;
+        overflow-x: hidden !important;
+        overflow-y: auto !important;
+        position: relative;
+    }
+
+    body {
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: center;
+        padding: 30px 15px;
+    }
+
+    main {
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+        min-height: auto;
+        overflow: visible;
+        margin: 0 auto;
+    }
+}
   </style>
 </head>
 <body>
